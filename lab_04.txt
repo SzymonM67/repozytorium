@@ -1,0 +1,34 @@
+ALTER TABLE zadanie DROP CONSTRAINT zadanie_ibfk_1;
+ALTER TABLE zadanie DROP COLUMN id_pracownika;
+ALTER TABLE projekt DROP CONSTRAINT projekt_ibfk_1;
+ALTER TABLE pracownicy DROP COLUMN id_pracownika;
+ALTER TABLE pracownicy ADD COLUMN id_pracownika INT PRIMARY KEY auto_increment;
+ALTER TABLE zadanie ADD COLUMN id_pracownika INT;
+ALTER TABLE zadanie ADD FOREIGN KEY(id_pracownika) REFERENCES pracownicy(id_pracownika) ON DELETE SET NULL;
+ALTER TABLE projekt ADD FOREIGN KEY(id_pracownika) REFERENCES pracownicy(id_pracownika) ON DELETE CASCADE;
+ALTER TABLE zadanie ADD COLUMN godziny_szacowane INT DEFAULT 8;
+UPDATE zadanie SET godziny_szacowane = 4 WHERE id_zadania = 1;
+UPDATE zadanie SET godziny_szacowane = 12 WHERE id_zadania = 2;
+UPDATE zadanie SET godziny_szacowane = 16 WHERE id_zadania = 3;
+ALTER TABLE zadanie MODIFY godziny_szacowane INT DEFAULT 6;
+INSERT INTO zadanie(nazwa_zadania, opis, sprint) VALUES ('gdziekolwiek', 'cokolwiek', 1);
+ALTER TABLE projekt ADD COLUMN opis_kratki VARCHAR(50);
+ALTER TABLE projekt MODIFY opis_kratki VARCHAR(200);
+UPDATE projekt SET opis_kratki = 'MVP' WHERE id_projektu = 2;
+ALTER TABLE projekt DROP COLUMN opis_kratki;
+ALTER TABLE zadanie DROP FOREIGN KEY zadanie_ibfk_1;
+ALTER TABLE zadanie DROP COLUMN id_pracownika;
+ALTER TABLE zadanie ADD COLUMN id_pracownika INT;
+ALTER TABLE zadanie ADD FOREIGN KEY(id_pracownika) REFERENCES projekt(id_projektu) ON DELETE SET NULL;
+DELETE FROM projekt WHERE id_projektu = 2;
+
+
+
+
+
+
+
+
+
+
+
